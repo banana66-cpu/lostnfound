@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Findit | 학교 분실물 찾기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Findit 홈">
+      <span class="brand-mark">F</span><span>findit<span class="brand-dot">.</span></span>
+    </a>
+    <nav>
+      <a href="#items">분실물 찾기</a>
+      <a href="#report">분실 신고</a>
+      <a href="#register">습득물 등록</a>
+      <button class="nav-admin" id="adminOpen">관리자</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> OUR SCHOOL · LOST & FOUND</div>
+        <h1>잃어버린 물건,<br><em>다시 찾을 수 있도록.</em></h1>
+        <p>학교에서 발견된 물건을 확인하고, 잃어버린 물건을 등록해 보세요.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#items">분실물 둘러보기 <span>→</span></a>
+          <a class="btn secondary" href="#report">분실 신고하기</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"></div>
+        <div class="floating-card card-one"><span class="art-icon">🎧</span><span><b>무선 이어폰</b><small>습득물 등록</small></span><span class="mini-check">✓</span></div>
+        <div class="floating-card card-two"><span class="art-icon">🗝️</span><span><b>열쇠 꾸러미</b><small>주인을 찾는 중</small></span></div>
+        <div class="art-tag">LOST? FOUND!</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="게시물 현황">
+      <div><strong id="totalCount">0</strong><span>전체 게시물</span></div>
+      <div><strong id="foundCount">0</strong><span>습득물</span></div>
+      <div><strong id="lostCount">0</strong><span>분실 신고</span></div>
+      <div><strong id="returnedCount">0</strong><span>반환 완료</span></div>
+    </section>
+
+    <section class="section" id="items">
+      <div class="section-heading">
+        <div><div class="eyebrow">BROWSE ITEMS</div><h2>분실물 게시판</h2><p>등록된 물건을 검색하거나 조건에 맞게 찾아보세요.</p></div>
+        <span class="result-count" id="resultCount">0개의 게시물</span>
+      </div>
+      <div class="filter-panel">
+        <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="물건 이름, 특징, 장소 검색"></label>
+        <select id="typeFilter" aria-label="게시물 유형"><option value="all">전체 유형</option><option value="found">습득물</option><option value="lost">분실 신고</option></select>
+        <select id="categoryFilter" aria-label="카테고리"><option value="all">전체 카테고리</option><option>전자기기</option><option>의류</option><option>필기구</option><option>가방·지갑</option><option>도서</option><option>기타</option></select>
+        <select id="statusFilter" aria-label="상태"><option value="active">진행 중</option><option value="all">전체 상태</option><option value="returned">반환 완료</option></select>
+      </div>
+      <div class="item-grid" id="itemGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div>🔎</div><h3>검색 결과가 없습니다.</h3><p>검색어 또는 필터를 변경해 보세요.</p></div>
+    </section>
+
+    <section class="forms-section" id="report">
+      <div class="form-intro"><div class="eyebrow">CAN'T FIND IT?</div><h2>분실 신고하기</h2><p>잃어버린 물건의 특징과 마지막으로 본 장소를 알려주세요. 다른 학생들이 게시물을 보고 도움을 줄 수 있습니다.</p><div class="tip">🔒 이름, 전화번호 등 개인정보는 게시물에 입력하지 마세요.</div></div>
+      <form class="entry-form" id="lostForm">
+        <input type="hidden" name="type" value="lost">
+        <div class="form-title">분실물 정보 <span class="required">* 필수 항목</span></div>
+        <label>물건 이름 *<input name="name" required maxlength="50" placeholder="예: 검은색 무선 이어폰"></label>
+        <div class="form-row"><label>카테고리 *<select name="category" required><option value="">선택</option><option>전자기기</option><option>의류</option><option>필기구</option><option>가방·지갑</option><option>도서</option><option>기타</option></select></label><label>분실 날짜 *<input name="date" type="date" required></label></div>
+        <label>마지막으로 본 장소 *<input name="place" required maxlength="60" placeholder="예: 본관 2층 복도"></label>
+        <label>물건 특징<textarea name="description" rows="3" maxlength="300" placeholder="색상, 모양, 알아볼 수 있는 특징 등을 적어주세요."></textarea></label>
+        <label class="upload-label">참고 사진 <span>(선택, 최대 3MB)</span><input name="photo" type="file" accept="image/*"></label>
+        <button class="btn primary full" type="submit">분실 신고 등록하기 <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="forms-section found-section" id="register">
+      <div class="form-intro"><div class="eyebrow">HELP SOMEONE FIND IT</div><h2>습득물 등록하기</h2><p>학교에서 발견한 물건을 등록해 주세요. 물건의 주인이 확인할 수 있도록 사진과 발견 장소를 적어주세요.</p><div class="tip">📌 고가품·신분증·학생증 등은 사진을 공개하지 말고 선생님께 직접 전달하세요.</div></div>
+      <form class="entry-form" id="foundForm">
+        <input type="hidden" name="type" value="found">
+        <div class="form-title">습득물 정보 <span class="required">* 필수 항목</span></div>
+        <label>물건 이름 *<input name="name" required maxlength="50" placeholder="예: 파란색 필통"></label>
+        <div class="form-row"><label>카테고리 *<select name="category" required><option value="">선택</option><option>전자기기</option><option>의류</option><option>필기구</option><option>가방·지갑</option><option>도서</option><option>기타</option></select></label><label>발견 날짜 *<input name="date" type="date" required></label></div>
+        <label>발견 장소 *<input name="place" required maxlength="60" placeholder="예: 도서관 앞"></label>
+        <label>물건 특징<textarea name="description" rows="3" maxlength="300" placeholder="색상, 모양 등 공개해도 괜찮은 특징을 적어주세요."></textarea></label>
+        <label class="upload-label">사진 등록 <span>(선택, 최대 3MB)</span><input name="photo" type="file" accept="image/*"></label>
+        <button class="btn primary full" type="submit">습득물 등록하기 <span>→</span></button>
+      </form>
+    </section>
+
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">F</span><span>findit<span class="brand-dot">.</span></span></a><p>학교 구성원이 함께 만드는 분실물 찾기 공간</p><small>Findit School · 개인정보 보호를 위해 연락처 등 민감한 정보는 게시하지 마세요.</small></footer>
+  </main>
+
+  <dialog id="detailDialog" class="modal">
+    <button class="close-btn" data-close aria-label="닫기">×</button><div id="detailContent"></div>
+  </dialog>
+  <dialog id="adminDialog" class="modal admin-modal">
+    <button class="close-btn" data-close aria-label="닫기">×</button>
+    <div id="adminLogin">
+      <div class="eyebrow">ADMIN ACCESS</div><h2>관리자 페이지</h2><p class="muted">관리자 데모 PIN을 입력하세요.</p>
+      <form id="adminLoginForm"><label>관리자 PIN<input name="pin" type="password" inputmode="numeric" required placeholder="초기 PIN: 1234"></label><button class="btn primary full">로그인</button></form>
+      <p class="security-note">현재 버전은 시제품입니다. 실제 학교 운영 전에는 서버 기반 관리자 인증으로 교체해야 합니다.</p>
+    </div>
+    <div id="adminPanel" hidden>
+      <div class="eyebrow">ADMIN DASHBOARD</div><h2>게시물 관리</h2><p class="muted">게시물 상태를 변경하거나 부적절한 게시물을 삭제할 수 있습니다.</p>
+      <div id="adminList" class="admin-list"></div>
+      <button class="btn secondary full" id="exportBtn">게시물 데이터 내보내기 (JSON)</button>
+      <button class="btn text-btn full" id="clearDemoBtn">모든 시제품 데이터 삭제</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
