@@ -7,3 +7,224 @@ main{max-width:1160px;margin:auto;padding:0 28px}.hero{min-height:420px;display:
 footer{padding:30px 0 38px;border-top:1px solid var(--line);text-align:center;color:var(--muted)}.footer-brand{justify-content:center;color:var(--ink);font-size:18px}.footer-brand .brand-mark{width:28px;height:28px;font-size:16px}footer p{font-size:11px;margin:12px 0 8px}footer small{font-size:10px}.modal{border:0;border-radius:18px;padding:28px;width:min(520px,calc(100% - 28px));max-height:85vh;box-shadow:0 25px 90px #17203344}.modal::backdrop{background:#111a2c80;backdrop-filter:blur(3px)}.close-btn{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:27px;color:#8b93a4;cursor:pointer}.detail-photo{width:100%;height:220px;object-fit:cover;border-radius:12px;background:#eef1f7}.detail-placeholder{height:150px;display:grid;place-items:center;background:#eef1f7;border-radius:12px;font-size:45px}.detail-body{padding-top:17px}.detail-body h2{font-size:22px;margin:10px 0}.detail-body p{font-size:13px;line-height:1.7;color:#69758b}.detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f7f8fb;padding:14px;border-radius:10px;margin:16px 0}.detail-meta span{font-size:10px;color:#8a93a5;display:block;margin-bottom:4px}.detail-meta b{font-size:12px}.admin-modal h2{margin:0 0 8px}.muted{font-size:12px;color:var(--muted)}.admin-modal form{display:flex;flex-direction:column;gap:15px;margin-top:22px}.security-note{font-size:10px;line-height:1.6;color:#a16b32;background:#fff7ec;padding:10px;border-radius:8px}.admin-list{max-height:330px;overflow:auto;margin:15px 0}.admin-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:10px;border-radius:9px;margin-bottom:8px}.admin-row .admin-name{flex:1;font-size:11px;font-weight:700}.admin-row button{border:1px solid var(--line);background:white;border-radius:7px;padding:7px;font-size:10px;cursor:pointer}.text-btn{background:transparent;color:#a65b5b}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:#172033;color:#fff;border-radius:9px;padding:12px 18px;font-size:12px;z-index:10;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:800px){.hero{padding:45px 7%;}.hero-art{width:300px;transform:scale(.85);transform-origin:center right;margin-right:-35px}.forms-section{gap:28px;padding:40px 5%}.item-grid{grid-template-columns:repeat(2,1fr)}nav{gap:14px}nav a{font-size:11px}}
 @media(max-width:600px){.topbar{height:64px;padding:0 17px}.brand{font-size:19px}nav{gap:10px}nav a{display:none}nav .nav-admin{padding:8px 11px;font-size:11px}main{padding:0 15px}.hero{min-height:0;padding:43px 23px 35px;border-radius:0 0 20px 20px}.hero h1{font-size:38px}.hero p{font-size:12px}.hero-art{display:none}.hero-actions{flex-wrap:wrap}.btn{padding:12px 14px}.stats{margin:16px 0 52px;padding:17px 0}.stats strong{font-size:21px}.stats span{font-size:9px}.section{padding-bottom:55px}.section-heading{align-items:start;gap:10px}.section-heading h2{font-size:25px}.section-heading p{font-size:11px}.result-count{white-space:nowrap;font-size:10px}.filter-panel{display:grid;grid-template-columns:1fr 1fr}.searchbox{grid-column:1/-1;min-height:43px}.filter-panel select{min-width:0;width:100%;font-size:11px}.item-grid{grid-template-columns:1fr 1fr;gap:9px}.item-photo{height:125px}.item-info{padding:11px}.item-info h3{font-size:12px}.item-info p{font-size:10px}.item-date{font-size:9px}.forms-section{grid-template-columns:1fr;gap:22px;padding:30px 16px}.form-intro h2{font-size:27px}.entry-form{padding:18px}.form-row{grid-template-columns:1fr}.found-section{margin-bottom:50px}footer small{display:block;line-height:1.6;padding:0 10px}}
+
+
+/* =====================================
+   LOSTNFOUND — MINIMAL BRAND REDESIGN
+   ===================================== */
+
+:root {
+  --ink: #1d1d1f;
+  --muted: #86868b;
+  --line: #e5e5e7;
+  --blue: #0071e3;
+  --blue-dark: #0066cc;
+  --bg: #ffffff;
+  --white: #ffffff;
+}
+
+/* 기본 배경 */
+body {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "Noto Sans KR", sans-serif;
+  letter-spacing: -0.3px;
+}
+
+/* 상단 네비게이션 */
+.topbar {
+  height: 70px;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ededed;
+}
+
+/* 로고 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -1.1px;
+  color: #1d1d1f;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border-radius: 0;
+  color: #1d1d1f;
+  font-size: initial;
+}
+
+.brand-mark svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.brand-name {
+  color: #1d1d1f;
+}
+
+/* 메뉴 */
+nav {
+  gap: 27px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+nav a {
+  color: #424245;
+  transition: color .2s;
+}
+
+nav a:hover {
+  color: #0071e3;
+}
+
+.nav-admin {
+  border-radius: 20px;
+  padding: 9px 17px;
+  border: 1px solid #d2d2d7;
+  color: #1d1d1f;
+}
+
+/* 메인 히어로 */
+.hero {
+  background: #f5f5f7;
+  border-radius: 0 0 24px 24px;
+  min-height: 430px;
+}
+
+.hero h1 {
+  color: #1d1d1f;
+  letter-spacing: -2.5px;
+  font-weight: 750;
+}
+
+.hero h1 em {
+  color: #0071e3;
+}
+
+.hero p {
+  color: #6e6e73;
+}
+
+/* 버튼 */
+.btn {
+  border-radius: 22px;
+  padding: 13px 21px;
+  transition: all .2s ease;
+}
+
+.primary {
+  background: #0071e3;
+}
+
+.primary:hover {
+  background: #0066cc;
+}
+
+.secondary {
+  border-radius: 22px;
+  border: 1px solid #d2d2d7;
+}
+
+/* 통계 영역 */
+.stats {
+  border: 1px solid #e5e5e7;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.025);
+}
+
+/* 게시판 */
+.item-card {
+  border: 1px solid #e5e5e7;
+  border-radius: 16px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.item-card:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,.07);
+}
+
+.item-photo {
+  background: #f5f5f7;
+}
+
+/* 등록 영역 */
+.forms-section {
+  background: #f5f5f7;
+  border-radius: 22px;
+}
+
+.found-section {
+  background: #f5f5f7;
+}
+
+.entry-form {
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.035);
+}
+
+.entry-form input,
+.entry-form select,
+.entry-form textarea {
+  border-radius: 10px;
+  border-color: #d2d2d7;
+}
+
+/* 관리자 */
+.modal {
+  border-radius: 20px;
+}
+
+.modal::backdrop {
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(5px);
+}
+
+/* 하단 로고 */
+.footer-brand {
+  font-size: 19px;
+  justify-content: center;
+}
+
+.footer-brand .brand-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.footer-brand .brand-mark svg {
+  width: 30px;
+  height: 30px;
+}
+
+footer {
+  padding-top: 40px;
+  border-top: 1px solid #e5e5e7;
+}
+
+/* 모바일 */
+@media(max-width:600px) {
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand-mark,
+  .brand-mark svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero {
+    background: #f5f5f7;
+  }
+}
