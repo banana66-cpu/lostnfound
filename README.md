@@ -1,4 +1,4 @@
-# Findit — Supabase-connected version
+# lostnfound | 대전삼천중학교 분실물 찾기 플랫폼
 
 ## Included files
 - `index.html` — original Findit layout with Supabase SDK and email/password admin form
