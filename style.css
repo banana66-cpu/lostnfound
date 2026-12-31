@@ -300,3 +300,64 @@ footer {
     font-size: 16px !important;
   }
 }
+
+
+
+/* ==================================
+   LOSTNFOUND - 높이 자동 카드 레이아웃
+   ================================== */
+
+/* 게시물 목록을 Masonry 형태로 변경 */
+.item-grid {
+  display: block !important;
+  column-count: 3;
+  column-gap: 16px;
+  align-items: unset;
+}
+
+/* 카드 높이를 콘텐츠에 맞춤 */
+.item-card {
+  display: inline-block;
+  width: 100%;
+  height: auto !important;
+  margin: 0 0 16px;
+  vertical-align: top;
+
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* 사진은 원본 비율 유지 */
+.item-photo {
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  display: block;
+}
+
+.item-photo img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain;
+}
+
+/* 태블릿 */
+@media (max-width: 800px) {
+  .item-grid {
+    column-count: 2;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .item-grid {
+    column-count: 2;
+    column-gap: 9px;
+  }
+
+  .item-card {
+    margin-bottom: 9px;
+  }
+}
